@@ -123,10 +123,8 @@ function(install_project_targets project)
   include(CMakePackageConfigHelpers)
   include(GNUInstallDirs)
 
-	set(multi_value_args TARGETS DEPENDENCIES)
-	cmake_parse_arguments(PARSE_ARGV 0 args
-		"" "" "${multi_value_args}"
-	)
+  set(multi_value_args TARGETS DEPENDENCIES)
+  cmake_parse_arguments(PARSE_ARGV 0 args "" "" "${multi_value_args}")
 
   configure_package_config_file(
     "${CMAKE_CURRENT_LIST_DIR}/project-config.cmake.in"
@@ -139,7 +137,7 @@ function(install_project_targets project)
     COMPATIBILITY SameMajorVersion)
 
   install(
-		TARGETS "${args_TARGETS}"
+    TARGETS "${args_TARGETS}"
     EXPORT "${project}-targets"
     INCLUDES
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
