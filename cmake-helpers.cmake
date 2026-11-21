@@ -127,7 +127,7 @@ function(install_project_targets project)
   cmake_parse_arguments(PARSE_ARGV 0 args "" "" "${multi_value_args}")
 
   configure_package_config_file(
-    "${CMAKE_CURRENT_LIST_DIR}/project-config.cmake.in"
+    "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/project-config.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/${project}-config.cmake"
     INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/${project}")
 
