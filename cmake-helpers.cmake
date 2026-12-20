@@ -76,9 +76,10 @@ function(enable_clang_tidy target)
 endfunction()
 
 function(enable_iwyu target)
+  list(PREPEND ARGN "include-what-you-use")
   set_target_properties(
-    "${target}" PROPERTIES C_INCLUDE_WHAT_YOU_USE "include-what-you-use"
-                           CXX_INCLUDE_WHAT_YOU_USE "include-what-you-use")
+    "${target}" PROPERTIES C_INCLUDE_WHAT_YOU_USE "${ARGN}"
+                           CXX_INCLUDE_WHAT_YOU_USE "${ARGN}")
 endfunction()
 
 function(set_utf8 target)
