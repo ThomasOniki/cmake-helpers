@@ -66,22 +66,6 @@ function(add_warnings target)
   endif()
 endfunction()
 
-function(enable_clang_tidy target)
-  set_target_properties(
-    "${target}"
-    PROPERTIES C_CLANG_TIDY "clang-tidy"
-               CXX_CLANG_TIDY "clang-tidy"
-               OBJC_CLANG_TIDY "clang-tidy"
-               OBJCXX_CLANG_TIDY "clang-tidy")
-endfunction()
-
-function(enable_iwyu target)
-  list(PREPEND ARGN "include-what-you-use")
-  set_target_properties(
-    "${target}" PROPERTIES C_INCLUDE_WHAT_YOU_USE "${ARGN}"
-                           CXX_INCLUDE_WHAT_YOU_USE "${ARGN}")
-endfunction()
-
 function(set_utf8 target)
   if(CMAKE_SYSTEM_NAME STREQUAL Windows)
     target_compile_options(
